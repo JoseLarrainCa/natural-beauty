@@ -56,24 +56,23 @@ const Header: React.FC = () => {
         <nav className="container-custom py-4 md:py-6 flex items-center justify-between">
           {/* Logo */}
           <Link href="/" className="flex items-center space-x-2 md:space-x-3 group">
-            {/* Logo Image */}
-            <div className="relative w-10 h-10 md:w-12 md:h-12 flex-shrink-0">
+            {/* Logo Image - Solo se muestra si existe */}
+            <div className="relative w-10 h-10 md:w-12 md:h-12 flex-shrink-0 hidden">
               <img 
                 src="/logo.png" 
                 alt="Natural Beauty Logo" 
                 className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
+                onLoad={(e) => {
+                  // Si la imagen carga correctamente, mostrar el contenedor
+                  const container = e.currentTarget.parentElement;
+                  if (container) container.classList.remove('hidden');
+                }}
                 onError={(e) => {
-                  // Fallback: mostrar círculo con iniciales si no hay logo
-                  const target = e.currentTarget as HTMLImageElement;
-                  target.style.display = 'none';
-                  const fallback = target.nextElementSibling as HTMLElement;
-                  if (fallback) fallback.classList.remove('hidden');
+                  // Si no hay logo, ocultar completamente el contenedor
+                  const container = e.currentTarget.parentElement;
+                  if (container) container.style.display = 'none';
                 }}
               />
-              {/* Fallback: Círculo con iniciales */}
-              <div className="hidden absolute inset-0 bg-gradient-to-br from-accent-primary to-accent-secondary rounded-full flex items-center justify-center shadow-md">
-                <span className="text-white font-bold text-sm md:text-base">NB</span>
-              </div>
             </div>
             {/* Texto del logo */}
             <div className="flex flex-col leading-tight">
