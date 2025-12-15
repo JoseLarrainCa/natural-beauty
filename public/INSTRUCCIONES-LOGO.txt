@@ -1,0 +1,23 @@
+CÓMO AGREGAR EL LOGO DE NATURAL BEAUTY
+========================================
+
+El logo que me mostraste (con las hojas verdes y texto dorado) debe guardarse aquí:
+
+📁 Ubicación: Base-esteticas/public/logo.png
+
+Pasos:
+1. Guarda la imagen del logo como "logo.png" en esta carpeta
+2. El código ya está listo para mostrarlo automáticamente
+3. Si el logo no carga, se mostrará un círculo con "NB" como fallback
+
+Formato recomendado:
+- PNG con fondo transparente
+- Tamaño: 200x200px o mayor
+- El logo se redimensionará automáticamente
+
+El header mostrará:
+[LOGO] Natural Beauty
+       Centro de Belleza
+
+¡Listo! El sitio se actualizará automáticamente cuando guardes el archivo.
+
